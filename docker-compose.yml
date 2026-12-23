@@ -1,0 +1,15 @@
+services:
+  backend:
+    build: ./backend
+    env_file: ./backend/.env   # DATABASE_URL etc. injected at runtime
+    ports:
+      - "3000:3000"
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend          # reads frontend/.env at build time
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    restart: unless-stopped

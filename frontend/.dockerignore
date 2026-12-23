@@ -1,0 +1,3 @@
+node_modules
+dist
+# .env is NOT ignored on purpose: it holds only the public API URL, needed at build time
